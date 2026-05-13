@@ -1,0 +1,446 @@
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  width: 100vw;
+  height: 100vh;
+  background: #eef2f7;
+  overflow: hidden;
+}
+
+.topbar {
+  height: 58px;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+}
+
+.title {
+  color: white;
+  font-size: 18px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.top-search {
+  width: 430px;
+  height: 38px;
+  padding: 0 12px;
+  font-size: 14px;
+  border: 0;
+  outline: none;
+}
+
+.primary-btn,
+.print-btn,
+.link-btn {
+  height: 38px;
+  padding: 0 18px;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: #22c55e;
+  color: white;
+}
+
+.print-btn {
+  background: #2563eb;
+  color: white;
+  margin-left: auto;
+}
+
+.layout {
+  height: calc(100vh - 58px);
+  display: grid;
+  grid-template-columns: 260px 1fr 320px;
+  gap: 8px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.left-panel,
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.map-wrap {
+  border: 1px solid #cbd5e1;
+  background: white;
+  overflow: hidden;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #cbd5e1;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.panel h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.field {
+  margin-bottom: 8px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.input,
+.textarea,
+select {
+  width: 100%;
+  height: 34px;
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  box-sizing: border-box;
+  font-size: 13px;
+}
+
+.textarea {
+  height: 58px;
+  resize: none;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+
+.info-row:last-child {
+  border-bottom: 0;
+}
+
+.info-row span {
+  color: #64748b;
+}
+
+.result-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 8px;
+  margin-top: 6px;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.price-table td {
+  padding: 6px 3px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.price-table td:last-child {
+  text-align: right;
+  font-weight: 700;
+}
+
+.link-btn {
+  width: 100%;
+  margin-bottom: 6px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+}
+
+.small-note {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 5mm;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden !important;
+  }
+
+  .topbar,
+  .no-print,
+  .ol-control {
+    display: none !important;
+  }
+
+  .app {
+    width: 100%;
+    height: 100%;
+    overflow: hidden !important;
+    background: white;
+  }
+
+  .layout {
+    height: 180mm !important;
+    display: grid;
+    grid-template-columns: 220px 1fr 250px;
+    gap: 4px;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden !important;
+  }
+
+  .left-panel,
+  .right-panel {
+    gap: 4px;
+    overflow: hidden !important;
+  }
+
+  .panel {
+    padding: 6px;
+    border: 1px solid #cbd5e1;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .panel h2 {
+    font-size: 13px;
+    margin: 0 0 5px;
+  }
+
+  .label {
+    font-size: 10px;
+    margin-bottom: 2px;
+  }
+
+  .field {
+    margin-bottom: 5px;
+  }
+
+  .input,
+  .textarea,
+  select {
+    height: 22px;
+    padding: 2px 5px;
+    font-size: 10px;
+  }
+
+  .textarea {
+    height: 36px;
+  }
+
+  .info-row {
+    padding: 3px 0;
+    font-size: 10px;
+  }
+
+  .result-box {
+    padding: 5px;
+    margin-top: 4px;
+  }
+
+  .map-wrap {
+    height: 180mm !important;
+    overflow: hidden !important;
+  }
+
+  .map {
+    width: 100%;
+    height: 180mm !important;
+  }
+
+  .price-table,
+  .link-btn {
+    display: none !important;
+  }
+}@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden !important;
+  }
+
+  .app {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden !important;
+    transform: scale(0.95);
+    transform-origin: top left;
+  }
+
+  .topbar {
+    height: 58px;
+  }
+
+  .layout {
+    height: calc(100vh - 58px);
+    overflow: hidden !important;
+  }
+
+  .left-panel,
+  .right-panel {
+    overflow: hidden !important;
+  }
+
+  .no-print {
+    display: block !important;
+  }
+
+  .ol-control {
+    display: none !important;
+  }
+}@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .topbar,
+  .no-print,
+  .ol-control {
+    display: none !important;
+  }
+
+  .app {
+    width: 100%;
+    height: auto;
+    background: white;
+    overflow: visible;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 230px 1fr 260px;
+    gap: 6px;
+    padding: 0;
+    height: auto;
+  }
+
+  .left-panel,
+  .right-panel {
+    gap: 6px;
+    overflow: visible;
+  }
+
+  .panel {
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    page-break-inside: avoid;
+  }
+
+  .panel h2 {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .label,
+  .input,
+  .textarea,
+  .info-row {
+    font-size: 11px;
+  }
+
+  .input {
+    height: 26px;
+    padding: 3px 6px;
+  }
+
+  .textarea {
+    height: 45px;
+  }
+
+  .info-row {
+    padding: 4px 0;
+  }
+
+  .map-wrap {
+    height: 470px;
+    border: 1px solid #cbd5e1;
+    overflow: hidden;
+  }
+
+  .map {
+    width: 100%;
+    height: 470px;
+  }
+
+  .price-table,
+  .link-btn {
+    display: none !important;
+  }
+}@media print {
+  .topbar,
+  .no-print {
+    display: none !important;
+  }
+
+  .app {
+    height: auto;
+    overflow: visible;
+    background: white;
+  }
+
+  .layout {
+    height: auto;
+    display: grid;
+    grid-template-columns: 260px 1fr 320px;
+    padding: 0;
+    gap: 6px;
+  }
+
+  .map-wrap {
+    height: 650px;
+  }
+
+  .panel {
+    page-break-inside: avoid;
+  }
+}
